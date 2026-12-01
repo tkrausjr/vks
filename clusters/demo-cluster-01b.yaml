@@ -4,6 +4,7 @@ metadata:
   name: demo-cluster-01b
   namespace: demo1-zfmk4
   labels:
+    addons.kubernetes.vmware.com/automated-monitoring: enabled
     sealID: bzfh33
 spec:
   clusterNetwork:

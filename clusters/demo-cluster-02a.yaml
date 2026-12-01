@@ -3,6 +3,7 @@ kind: Cluster
 metadata:
   name: demo-cluster-02a
   labels:
+    addons.kubernetes.vmware.com/automated-monitoring: enabled
     sealID: l467933j
 spec:
   clusterNetwork:

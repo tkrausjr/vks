@@ -40,7 +40,11 @@ helm install alloy grafana/alloy -n logging -f ./applications/loki/alloy-loki-gr
     NOTES:
     Welcome to Grafana Alloy!
 
+kubectl -n logging patch svc alloy -p '{"spec":{"type":"LoadBalancer"}}'
+
 The EXTERNAL-IP of the alloy Service is the address your devices send syslog to. In your lab, the load balancer provides it. 
+
+
 ```
 3. 
 
@@ -49,7 +53,7 @@ The EXTERNAL-IP of the alloy Service is the address your devices send syslog to.
 Use the loki-values.yaml and existing Grafana install. Change storageClass as needed.
 
 ```bash
-helm install loki grafana/loki -n logging --create-namespace -f ./applications/loki/alloy-loki-grafana/loki-values.yaml 
+helm install loki grafana/loki -n logging --create-namespace -f ./applications/loki/sc-alloy-loki-grafana/loki-values.yaml
 
 kubectl -n logging patch svc loki -p '{"spec":{"type":"LoadBalancer"}}'
     service/loki patched

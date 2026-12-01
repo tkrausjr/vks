@@ -26,20 +26,6 @@ spec:
 apiVersion: addons.kubernetes.vmware.com/v1alpha1
 kind: AddonInstall
 metadata:
-  name: cluster-cert-manager
-#  namespace: demo-01 # Your vSphere namespace
-spec:
-  addonRef:
-    name: cert-manager
-  clusters:
-  - selector:
-      matchLabels:
-        addons-install: headlamp
-
----
-apiVersion: addons.kubernetes.vmware.com/v1alpha1
-kind: AddonInstall
-metadata:
   name: cluster-prom
 #  namespace: demo-01 # Your vSphere namespace
 spec:

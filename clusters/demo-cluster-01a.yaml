@@ -4,6 +4,7 @@ metadata:
   name: demo-cluster-01a
   namespace: demo1-zfmk4
   labels:
+    addons.kubernetes.vmware.com/automated-monitoring: enabled
     sealID: 1467933j
 spec:
   clusterNetwork:
@@ -34,11 +35,11 @@ spec:
       value: best-effort-large
     - name: volumes
       value:
-      - capacity: 15Gi
+      - capacity: 25Gi
         mountPath: /var/lib/containerd
         name: containerd
         storageClass:  mgmt-cl01-optimal-datastore-default-policy-autoraid 
-      - capacity: 10Gi
+      - capacity: 15Gi
         mountPath: /var/lib/kubelet
         name: kubelet
         storageClass:  mgmt-cl01-optimal-datastore-default-policy-autoraid 
@@ -60,7 +61,7 @@ spec:
       value:
         persistentVolumes:
           availableStorageClasses:
-          -  mgmt-cl01-optimal-datastore-default-policy-autoraid 
+          -  mgmt-cl01-optimal-datastore-default-policy-autoraid
           defaultStorageClass:  mgmt-cl01-optimal-datastore-default-policy-autoraid 
     - name: osConfiguration
       value:
